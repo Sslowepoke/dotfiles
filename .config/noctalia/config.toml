@@ -1,0 +1,164 @@
+# ─────────────────────────────────────────────────────────────
+# Noctalia v5 — declarative config (the only source of truth,
+# as long as the Settings GUI state file stays out of the way)
+# ─────────────────────────────────────────────────────────────
+
+[accessibility]
+ui_scale = 1.20                        # global UI scaling
+
+# ── Bar ───────────────────────────────────────────────────────
+
+[bar.default]
+# composition: left = start, middle = center, right = end
+start  = [ "workspaces" ]
+center = [ "clock" ]
+end    = [ "media", "spacer_1", "tray", 
+           "keyboard_layout", "tailscale", "network",
+           "volume", "notifications", "battery", "session" ]
+
+# geometry: full-width, rectangular bar
+margin_edge = 0                        # gap from screen edges
+margin_ends = 0                        # left/right padding
+thickness   = 35                       # bar height
+scale       = 1.2                      # widget scale within the bar
+radius_top_left = 0                    # zero = square corners
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+
+[system.monitor]
+gpu_poll_seconds = 2                   # poll rate for gpu stats widgets
+
+# ── Shell behavior ─────────────────────────────────────────────
+
+[shell]
+launch_apps_as_systemd_services = true # apps launch as scoped services
+polkit_agent = true                    # shell provides the password popup
+settings_show_advanced = true          # show advanced entries in Settings
+
+[shell.panel]
+open_near_click_control_center = true
+session_placement = "floating"
+session_position = "center"
+
+[shell.screenshot]
+copy_to_clipboard = false
+pipe_command = "satty -f -"            # screenshots open in satty
+pipe_to_command = true
+save_to_file = false
+
+[[shell.session.actions]]             # logout-screen shortcuts (1-5)
+action = "lock"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 3.0
+enabled = true
+shortcut = "5"
+variant = "destructive"
+
+[shell.keyboard_layout.custom_labels]
+"Serbian" = "РС"
+"Serbian (Latin)"     = "RS"
+"English (US)"        = "EN"
+
+# ── Location & theme ───────────────────────────────────────────
+
+[location]
+address = "Belgrade, Serbia"           # lockscreen weather location
+
+[theme]
+mode = "dark"
+source = "wallpaper"                   # colors derived from the wallpaper
+wallpaper_scheme = "m3-tonal-spot"
+
+[theme.templates]
+builtin_ids   = [ "btop", "gtk3", "gtk4", "hyprland",
+                  "kcolorscheme", "kitty", "qt", "alacritty" ]
+community_ids = [ "spicetify", "discord", "neovim" ]
+
+# ── Widgets ────────────────────────────────────────────────────
+
+[widget.workspaces]
+show_labels = false
+capsule = true
+capsule_fill = "on_primary"
+active_pill_size = 2.5
+inactive_pill_size = 1.0
+pill_scale = 0.80
+
+[widget.launcher]
+color = "secondary"
+
+[widget.clock]
+color = "secondary"
+format = "{:%H:%M}"
+
+[widget.media]
+hide_when_no_media = true
+title_scroll = "on_hover"
+
+[widget.spacer_1]
+type = "spacer"
+
+[widget.tray]
+capsule = true
+capsule_fill = "on_secondary"
+
+[widget.notifications]
+color = "secondary"
+
+[widget.keyboard_layout]
+display = "short"                      # labels override this per-layout
+show_glyph = false
+show_label = true
+hide_when_single_layout = false
+
+[widget.tailscale]                    # click toggles the VPN
+type    = "custom_button"
+glyph   = "vpn"
+tooltip = "Toggle Tailscale"
+[widget.tailscale.actions]
+left = "exec ~/.local/bin/tailscale-toggle"
+
+[widget.network]
+color = "secondary"
+show_label = false
+vpn_status = "both"                    # show VPN state (tailscale0 OR tun0)
+# show_vpn_label = true               # only used with vpn_status = "replace"
+
+[widget.volume]
+color = "secondary"
+show_label = false
+
+# [widget.battery]
+# show_label = false
+
+[widget.session]
+color = "error"
