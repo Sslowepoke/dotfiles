@@ -1,0 +1,6 @@
+geteduroam
+hyprmoncfg
+ltspice
+mistral-vibe-bin
+sioyek-git
+spicetify-bin
